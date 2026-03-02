@@ -1,18 +1,18 @@
 [submodule "u-boot-xlnx"]
 	path = u-boot-xlnx
-	url = ../plutosdr-u-boot-xlnx.git
+	url = https://github.com/pgreenland/plutosdr-u-boot-xlnx.git
 	branch = pluto
 [submodule "buildroot"]
 	path = buildroot
 	url = ../plutosdr-buildroot.git
 [submodule "linux"]
 	path = linux
-	url = ../plutosdr-linux.git
+	url = https://github.com/pgreenland/plutosdr-linux.git
 	branch = 2018_R1
 [submodule "hdl"]
 	path = hdl
-	url = ../plutosdr-hdl.git
+	url = https://github.com/pgreenland/plutosdr-hdl.git
 	branch = hdl_2018_r1
 [submodule "hdl-quantulum"]
 	path = hdl-quantulum
-	url = ../plutosdr-hdl-quantulum
+	url = https://github.com/pgreenland/plutosdr-hdl-quantulum
