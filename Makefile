@@ -51,7 +51,7 @@ all:
 	@echo "Invalid `TARGET variable ; valid values are: pluto, sidekiqz2" &&
 	exit 1
 else
-all: clean-build $(TARGETS) zip-all legal-info
+all: clean-build $(TARGETS) zip-all legal-info sdimg
 endif
 
 .NOTPARALLEL: all
@@ -192,7 +192,7 @@ clean:
 	rm -rf build_sdimg
 
 SDIMGDIR = $(CURDIR)/build_sdimg
-sdimg: build/
+sdimg: build/uboot-env.txt
 	rm -rf build_sdimg
 	mkdir $(SDIMGDIR)
 	cp build/sdk/fsbl/Release/fsbl.elf 	$(SDIMGDIR)/fsbl.elf  
@@ -211,6 +211,7 @@ sdimg: build/
 #	rm $(SDIMGDIR)/u-boot.elf
 #	rm $(SDIMGDIR)/ramdisk.image.gz 
 #	rm $(SDIMGDIR)/boot.bif
+	zip -j build/$(ZIP_ARCHIVE_PREFIX)-$@-$(VERSION).zip $(SDIMGDIR)/BOOT.bin $(SDIMGDIR)/devicetree.dtb $(SDIMGDIR)/uEnv.txt $(SDIMGDIR)/uImage $(SDIMGDIR)/uramdisk.image.gz
 
 zip-all: $(TARGETS)
 	zip -j build/$(ZIP_ARCHIVE_PREFIX)-fw-$(VERSION).zip $^
